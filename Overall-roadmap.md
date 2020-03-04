@@ -9,6 +9,7 @@ Here is our overall roadmap for upcoming features and changes.
 * xml2jupyter tools will need an update to support the full capability. But attribute-based specification means existing tools won't break -- just ignore the finer-grained control
 * xml2jupyter tools will need an update to make use of the Cell Definition specifications. 
 
+***
 
 #1.7.x: April 2020
 ## Major features: 
@@ -17,6 +18,7 @@ Here is our overall roadmap for upcoming features and changes.
 ## Things that may break compatibility 
 * Python-loader and other tools will need an update. 
 
+***
 
 # 1.8.0: Summer 2020 
 ## Major features: 
@@ -24,6 +26,6 @@ Here is our overall roadmap for upcoming features and changes.
 ## Minor features / refinements: 
 ## Things that may break compatibility 
 
-
+***
 
 
