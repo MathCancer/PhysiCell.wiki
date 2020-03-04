@@ -2,7 +2,7 @@ Here is our overall roadmap for upcoming features and changes.
 
 # 1.7.0: March 2020
 ## Major features: 
-* XML-based Cell Definition specification
+* [XML-based Cell Definition specification](https://github.com/MathCancer/PhysiCell/wiki/XML-based-Cell-Definitions)
 * Per-boundary / per-substrate Dirichlet conditions
 ## Minor features / refinements: 
 ## Things that may break compatibility 
