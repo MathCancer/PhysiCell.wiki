@@ -59,10 +59,10 @@ Will transfer here soon.
 *** Paul Needs to continue revision here ***
 ***
 
-Draft XML on next page. 
-
-Overall structure (by example)
-
+# Draft specification (by example)
+## Overall structure
+Individual blocks will be defined in subsections below. 
+```
 <cell_definitions>
 	<cell_definition name=”default”>
 		<phenotype>
@@ -74,13 +74,12 @@ Overall structure (by example)
 			<motility />
 			<secretion />
 			<molecular />
-	</phenotype>
-	<custom_data>
-		<elastic_coefficient length=”1” units=”1/min”>1.0</elastic_coefficient>
-		<attachment_point length=”3” units=”micron”>-12.8,13.9,0.0</attachment_point>
-	</custom_data>
+		</phenotype>
+		<custom_data>
+			<elastic_coefficient length=”1” units=”1/min”>1.0</elastic_coefficient>
+			<attachment_point length=”3” units=”micron”>-12.8,13.9,0.0</attachment_point>
+		</custom_data>
 	</cell_definition>
-
 	<cell_definition name=”cancer”>
 		<phenotype>
 			<cycle>
@@ -91,12 +90,13 @@ Overall structure (by example)
 			<volume>
 				<total units=”micron^3”>2.15e3</total>
 			</volume>
-</cell_definition>
+		</phenotype>
+	</cell_definition>
 </cell_definitions>
-
-Details on individual blocks on following pages
-
-
+```
+## Additional details on individual blocks
+### Cell cycle 
+```
 <cycle model_ID=”0”> <!-- advanced_Ki67_cycle_model : codes are defined in PhysiCell_constants.* --> 
 	<transition_rates units=”1/min”> <!-- units here since all transition rates have same units -->
 		<rate start_index=”0” end_index=”1”>0.00001</rate>
@@ -104,12 +104,10 @@ Details on individual blocks on following pages
 		<rate start_index=”2” end_index=”0”>0.00001</rate> 
 	</transition_rates>
 </cycle>
-
-
+```
+### Death 
+```
 <death>
-
-
-
 
 
 < /death> 
@@ -118,7 +116,10 @@ Details on individual blocks on following pages
 <!-- or is that more of a custom parameter or option that belongs elsewhere? -->
 <!-- probably also give the altered fluid and solid gain/loss rates --> 
 <!-- perhaps also set cell lysis parameters, and parameters on how much of internal contents are released at lysis (if tracked)
+```
 
+### Volume 
+```
 <!-- give the “mature” or “target” cell volume here, and fluid / solid change rates -->  
 <volume>
 	<total units=”micron^3” />
@@ -130,14 +131,19 @@ Details on individual blocks on following pages
 	<nuclear_solid_change_rate units=”1/min” />
 <!-- anything else? maybe nuclear : cytoplasmic is an internallyinternaly calculated thing, instead of specified --> 
 </volume> 
-	
+```
+### Mechanics
+```	
 <!-- minimal parameters here for now --> 
 <mechanics>
 	<cell_cell_adhesion_strength units=”micron/min” />
 	<cell_cell_repulsion_strength units=”micron/min” />
 	<relative_maximum_adhesion_distance units=”dimensionless” />
 </mechanics>
-
+```
+### Motility 
+Idea here is to optionally allow a specification of basic chemotaxis. Users are always free to replace the defaults with their own.
+```
 <motility>
 	<options enabled=”true” 2D=”true” />
 	<speed units=”micron/min” />
@@ -147,16 +153,19 @@ Details on individual blocks on following pages
 		<!-- index matches one of the microenvironment indices above -->
 		<!-- 1 if up gradient, -1 if against gradient -->
 </motility>
+```
+### Secretion
+This is going to be the most laborious part for people.
 
+We **could** include 3 in template by default, and just don’t parse the later entries if there are fewer substrates. 
 
+We could also use a shorter, vector form like ``<secretion_rates units=”1/min”>0,10.2,0.0</secretion_rates>``
 
+We could also use the convention that unspecified rates are set to zero. In this case, only set the nonzero rates. 
+(**This is Paul's favorite option.**)
+Moreover, users could leave this section blank, and only set nonzero rates for specific cell types.
 
-
-<!-- this is going to be the most laborious part for people --> 
-<!-- we ***could** include 3 in template by default, and just don’t parse the later entries if there are fewer substrates --> 
-<!-- we could also use a shorter, vector form like <secretion_rates units=”1/min”>0,10.2,0.0</secretion_rates> →
-<!-- we could also use the convention that unspecified rates are set to zero. In this case, only set the nonzero rates --> 
-<!-- moreover, users could leave this section blank, and only set nonzero rates for specific cell types. --> 
+```
 <secretion>
 	<!-- generally use this OR net export rates -->
 	<secretion_rates units=”1/min”>
@@ -181,15 +190,19 @@ Details on individual blocks on following pages
 		<net_export_rate index=”2”>-3.0</net_export_rate>
 	</net_export_rates>
 </secretion>
-
+```
+```
 <!-- secretion rate and target, uptake rate, etc. for each substrate.-->
 	<!-- dimensions: 1/time, density, 1/time -->
 <!-- also for future: net export rate. dimensions: substance/time --> 
+```
 
+### Molecular (placeholder 
+```
 <molecular />
 <!-- mostly a placeholder, but name of SBML model --> 
 <!-- eventually some index mapping here -->
-
+```
 
 
 
