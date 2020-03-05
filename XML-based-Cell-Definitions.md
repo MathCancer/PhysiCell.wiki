@@ -224,14 +224,11 @@ Moreover, users could leave this section blank, and only set nonzero rates for s
 	</net_export_rates>
 </secretion>
 ```
-```
-<!-- secretion rate and target, uptake rate, etc. for each substrate.-->
-	<!-- dimensions: 1/time, density, 1/time -->
-<!-- also for future: net export rate. dimensions: substance/time --> 
-```
 
 #### Comments and discussion
-*Paul Macklin (Mar 5):* Put comments in like this. 
+*Paul Macklin (Mar 5):* Secretion and uptake rates have dimensions of 1/time. Target has dimensions of density=substance/volume. Export rate has units of substance/time. 
+
+
 
 
 ### Molecular (placeholder 
