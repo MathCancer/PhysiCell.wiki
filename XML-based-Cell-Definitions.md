@@ -37,9 +37,15 @@ Will transfer here soon.
 
 # Specification history: 
 **Feb 24, 2020:** Paul Macklin starts this outline of the draft specification. 
+
 **Feb 24, 2020:** Edits opened up to MathCancer lab XML core team (Randy Heiland, Nick Mowery, Daniel Mishler) 
+
 **Feb 26, 2020:** Edits opened up to close collaborators
+
 **Mar 4, 2020:** Began migration to GitHub dev wiki for community involvement.  
+
+**Mar 5, 2020:** Wiki conversion complete. Soliciting community feedback next.  
+
 
 # Intended timeline 
 **Feb 2020:** comments: All MathCancer Lab
@@ -54,10 +60,6 @@ Will transfer here soon.
 
 **Late March 2020:** plan a training module using the XML ?? 
 * ideally coincides with 1.7.0 launch
-
-***
-*** Paul Needs to continue revision here ***
-***
 
 # Draft specification (by example)
 ## Overall structure
@@ -94,6 +96,13 @@ Individual blocks will be defined in subsections below.
 	</cell_definition>
 </cell_definitions>
 ```
+
+#### Comments
+*Paul Macklin (Mar 5):* Put comments in like this. 
+
+
+
+
 ## Additional details on individual blocks
 ### Cell cycle 
 ```
@@ -105,6 +114,11 @@ Individual blocks will be defined in subsections below.
 	</transition_rates>
 </cycle>
 ```
+
+#### Comments and discussion
+*Paul Macklin (Mar 5):* Put comments in like this. 
+
+
 ### Death 
 ```
 <death>
@@ -117,6 +131,10 @@ Individual blocks will be defined in subsections below.
 <!-- probably also give the altered fluid and solid gain/loss rates --> 
 <!-- perhaps also set cell lysis parameters, and parameters on how much of internal contents are released at lysis (if tracked)
 ```
+
+#### Comments and discussion
+*Paul Macklin (Mar 5):* Put comments in like this. 
+
 
 ### Volume 
 ```
@@ -132,6 +150,12 @@ Individual blocks will be defined in subsections below.
 <!-- anything else? maybe nuclear : cytoplasmic is an internallyinternaly calculated thing, instead of specified --> 
 </volume> 
 ```
+
+
+
+#### Comments and discussion
+*Paul Macklin (Mar 5):* Put comments in like this. 
+
 ### Mechanics
 ```	
 <!-- minimal parameters here for now --> 
@@ -141,6 +165,11 @@ Individual blocks will be defined in subsections below.
 	<relative_maximum_adhesion_distance units=”dimensionless” />
 </mechanics>
 ```
+
+
+#### Comments and discussion
+*Paul Macklin (Mar 5):* Put comments in like this. 
+
 ### Motility 
 Idea here is to optionally allow a specification of basic chemotaxis. Users are always free to replace the defaults with their own.
 ```
@@ -154,6 +183,10 @@ Idea here is to optionally allow a specification of basic chemotaxis. Users are 
 		<!-- 1 if up gradient, -1 if against gradient -->
 </motility>
 ```
+
+#### Comments and discussion
+*Paul Macklin (Mar 5):* Put comments in like this. 
+
 ### Secretion
 This is going to be the most laborious part for people.
 
@@ -197,6 +230,10 @@ Moreover, users could leave this section blank, and only set nonzero rates for s
 <!-- also for future: net export rate. dimensions: substance/time --> 
 ```
 
+#### Comments and discussion
+*Paul Macklin (Mar 5):* Put comments in like this. 
+
+
 ### Molecular (placeholder 
 ```
 <molecular />
@@ -205,6 +242,8 @@ Moreover, users could leave this section blank, and only set nonzero rates for s
 ```
 
 
+#### Comments and discussion
+*Paul Macklin (Mar 5):* Put comments in like this. 
 
 
 
