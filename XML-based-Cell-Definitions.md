@@ -202,9 +202,7 @@ Moreover, users could leave this section blank, and only set nonzero rates for s
 <secretion>
 	<!-- generally use this OR net export rates -->
 	<secretion_rates units=”1/min”>
-		<secretion_rate index=”0”>0.0</secretion_rate>
 		<secretion_rate index=”1”>10.2</secretion_rate>
-		<secretion_rate index=”2”>0.0</secretion_rate>
 	</secretion_rates>
 	<secretion_targets units=”substrate density”>
 		<secretion_target index=”0”>1.0</secretion_target>
@@ -214,11 +212,9 @@ Moreover, users could leave this section blank, and only set nonzero rates for s
 	<uptake_rates units=”1/min”>
 		<uptake_rate index=”0”>10.0</uptake_rate>
 		<uptake_rate index=”1”>1.0</uptake_rate>
-		<uptake_rate index=”2”>0.0</uptake_rate>
 	</uptake_rates>
 	<!-- generally use this OR secretion_rates -->
 	<net_export_rates units=”total substrate/min”>
-		<net_export_rate index=”0”>0.0</net_export_rate>
 		<net_export_rate index=”1”>1.0</net_export_rate>
 		<net_export_rate index=”2”>-3.0</net_export_rate>
 	</net_export_rates>
