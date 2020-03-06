@@ -106,35 +106,64 @@ Individual blocks will be defined in subsections below.
 ## Additional details on individual blocks
 ### Cell cycle 
 ```
-<cycle model_ID=”0”> <!-- advanced_Ki67_cycle_model : codes are defined in PhysiCell_constants.* --> 
+<cycle code=”0”> <!-- advanced_Ki67_cycle_model : codes are defined in PhysiCell_constants.* --> 
 	<transition_rates units=”1/min”> <!-- units here since all transition rates have same units -->
 		<rate start_index=”0” end_index=”1”>0.00001</rate>
-		<rate start_index=”1” end_index=”2”>0.00001</rate>
+		<rate start_index=”1” end_index=”2” fixed_duration="true">0.00001</rate>
 		<rate start_index=”2” end_index=”0”>0.00001</rate> 
 	</transition_rates>
 </cycle>
 ```
 
 #### Comments and discussion
-*Paul Macklin (Mar 5):* Put comments in like this. 
+*Paul Macklin (Mar 5):* Edited model_ID to code to better match the Cycle data structure. 
 
+*Paul Macklin (Mar 5):* Edited to note that transition rates can be set for fixed duration. 
 
 ### Death 
 ```
 <death>
+	<model code="100" name="apoptosis">
+		<rate units="1/min">5.316666666666667e-5</rate>
+		<!-- use this if the death model has more than one phase --> 
+		<transition_rates units=”1/min”> <!-- units here since all transition rates have same units -->
+			<rate start_index=”0” end_index=”1” fixed_duration="true">0.001937984496124</rate>
+		</transition_rates>
+		<parameters>
+			<unlysed_fluid_change_rate units="1/min" />
+			<lysed_fluid_change_rate units="1/min" />
+			<cytoplasmic_biomass_change_rate units="1/min" />
+			<nuclear_biomass_change_rate units="1/min" />
+			<calcification_rate units="1/min" />
+			<relative_rupture_volume units="dimensionless" />
+		</parameters>
+	</model> 
 
-
-< /death> 
-<!-- give baseline rates for the various death models -->
-<!-- is this would be where we should specify if necrosis is stochastic or deterministic?? --> 
-<!-- or is that more of a custom parameter or option that belongs elsewhere? -->
-<!-- probably also give the altered fluid and solid gain/loss rates --> 
-<!-- perhaps also set cell lysis parameters, and parameters on how much of internal contents are released at lysis (if tracked)
+	<model code="101" name="necrosis">
+		<rate units="1/min">0.0</rate>
+		<!-- use this if the death model has more than one phase --> 
+		<transition_rates units=”1/min”> <!-- units here since all transition rates have same units -->
+			<rate start_index=”0” end_index=”1” fixed_duration="false">9e9</rate>
+			<rate start_index=”1” end_index=”2” fixed_duration="true">1.157407407407407e-5</rate>
+		</transition_rates>
+		<parameters>
+			<unlysed_fluid_change_rate units="1/min" />
+			<lysed_fluid_change_rate units="1/min" />
+			<cytoplasmic_biomass_change_rate units="1/min" />
+			<nuclear_biomass_change_rate units="1/min" />
+			<calcification_rate units="1/min" />
+			<relative_rupture_volume units="dimensionless" />
+		</parameters>
+	</model> 
+</death>	
 ```
 
 #### Comments and discussion
-*Paul Macklin (Mar 5):* Put comments in like this. 
+*Paul Macklin (Mar 5):* Updated to reflect the death data structure and need for parameters. I started filling in default parameter values. 
 
+*Paul Macklin (Mar 5):* Some outstanding questions: 
+* Is this would be where we should specify if necrosis is stochastic or deterministic?? Or is that more of a custom parameter or option that belongs elsewhere?
+* Probably need to set properties of tracked internalized substrates at lysis time. Release everythign? Which substrates? 
 
 ### Volume 
 ```
