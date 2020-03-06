@@ -66,7 +66,7 @@ Will transfer here soon.
 Individual blocks will be defined in subsections below. 
 ```
 <cell_definitions>
-	<cell_definition name=”default”>
+	<cell_definition name=”default” ID="0">
 		<phenotype>
 			<cycle />
 			<death />
@@ -82,7 +82,7 @@ Individual blocks will be defined in subsections below.
 			<attachment_point length=”3” units=”micron”>-12.8,13.9,0.0</attachment_point>
 		</custom_data>
 	</cell_definition>
-	<cell_definition name=”cancer”>
+	<cell_definition name=”cancer” ID="1" parent_type="default">
 		<phenotype>
 			<cycle>
 				<transition_rates units=”1/min”>
@@ -237,7 +237,7 @@ Moreover, users could leave this section blank, and only set nonzero rates for s
 		<secretion_target index=”0”>1.0</secretion_target>
 		<secretion_target index=”1”>1.0</secretion_target>
 		<secretion_target index=”2”>1.0</secretion_target>
-	</secretion_rates>
+	</secretion_targets>
 	<uptake_rates units=”1/min”>
 		<uptake_rate index=”0”>10.0</uptake_rate>
 		<uptake_rate index=”1”>1.0</uptake_rate>
