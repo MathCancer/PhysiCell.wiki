@@ -45,6 +45,8 @@ https://docs.google.com/document/d/15dd4wJvBX8s-M4vWAWMK2DY1OPdxjm01SgNIodg5HP4/
 
 **Mar 6, 2020:** All-lab feedback and input on the specification and intended behavior and inheritance. 
 
+**Mar 8, 2020:** Public announcement of dev wiki draft of specification and call for public input (via @PhysiCell on twitter). 
+
 # Intended timeline 
 **Feb 2020:** comments: All MathCancer Lab
 **late Feb 2020:**  comments by key collaborators at BCS, Institut Curie (especially PhysiBoSS)
