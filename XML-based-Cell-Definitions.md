@@ -1,9 +1,6 @@
-Currently stored at the google document here -- please use "suggesting" mode only!
+Old version was a google document here -- please use "suggesting" mode only!
 
 https://docs.google.com/document/d/15dd4wJvBX8s-M4vWAWMK2DY1OPdxjm01SgNIodg5HP4/edit?usp=sharing
-
-Will transfer here soon. 
-
 
 # Goals: 
 1. Simplify model setup 
@@ -46,6 +43,7 @@ Will transfer here soon.
 
 **Mar 5, 2020:** Wiki conversion complete. Soliciting community feedback next.  
 
+**Mar 6, 2020:** All-lab feedback and input on the specification and intended behavior and inheritance. 
 
 # Intended timeline 
 **Feb 2020:** comments: All MathCancer Lab
