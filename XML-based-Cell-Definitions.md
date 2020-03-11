@@ -78,8 +78,8 @@ Individual blocks will be defined in subsections below.
 			<molecular />
 		</phenotype>
 		<custom_data>
-			<elastic_coefficient length=”1” units=”1/min”>1.0</elastic_coefficient>
-			<attachment_point length=”3” units=”micron”>-12.8,13.9,0.0</attachment_point>
+			<elastic_coefficient units=”1/min”>1.0</elastic_coefficient>
+			<attachment_point units=”micron”>-12.8,13.9,0.0</attachment_point>
 		</custom_data>
 	</cell_definition>
 	<cell_definition name=”cancer” ID="1" parent_type="default">
