@@ -100,6 +100,9 @@ Individual blocks will be defined in subsections below.
 #### Comments
 *Paul Macklin (Mar 5):* Put comments in like this. 
 
+*Gaelle Letort (Mar 12):* About the name and index of cell types and substrates, I would suggest not to use the index to refer to one of them afterwards but to refer to the name instead. It would be more easy for the user to remember the name than to have to remember which types was associated with which index (for example when specifying secretion_rates, it would be more easy to write/read secretion rate for tnf-alpha than secretion rate for substrate index 0). 
+Maybe it's already possible, but then it could be used like this in the examples. Also like this, the index could be non visible to the user and be only in-code. 
+Also in the same idea, if a user defines two cell types with the same index or the same name (by uncarefull coping pasting by example), is it handled by the program ?
 
 
 
@@ -119,6 +122,8 @@ Individual blocks will be defined in subsections below.
 *Paul Macklin (Mar 5):* Edited model_ID to code to better match the Cycle data structure. 
 
 *Paul Macklin (Mar 5):* Edited to note that transition rates can be set for fixed duration. 
+
+*Gaelle Letort (Mar 12):* Same here, it's difficult to knwo which rate corresponds to which transition. Might be more complex in this case to name it, so maybe here indexes are more convenient, I don't know. 
 
 ### Death 
 ```
@@ -185,6 +190,10 @@ Individual blocks will be defined in subsections below.
 #### Comments and discussion
 *Paul Macklin (Mar 5):* Put comments in like this. 
 
+*Gaelle Letort (Mar 12):* Those parameters were unclear to me and gave me troubles when I begun on PhysiBoSS. I think it would be better to have the default volume mode as simple as possible, with only the cell size, not considering nucleus and cytoplasmic fractions at all. A lot of project that could use PhysiCell may not need intracellular mechanics level.
+For project that need it, it would be good to give detailed examples or explanation of it, and how those different parameters are related to each other. 
+
+
 ### Mechanics
 ```	
 <!-- minimal parameters here for now --> 
@@ -198,6 +207,9 @@ Individual blocks will be defined in subsections below.
 
 #### Comments and discussion
 *Paul Macklin (Mar 5):* Put comments in like this. 
+
+*Gaelle Letort (Mar 12):* It could also be important to allow for different cell-cell adhesion/repulsion parameter according to cell types interactions (homotypic or heterotypic). It is not the same if fibroblast-fibrobalst interacts than fibroblast-hela cell. I would add the possibility to choose a parameter for homotypic interactions or heterotypic.
+
 
 ### Motility 
 Idea here is to optionally allow a specification of basic chemotaxis. Users are always free to replace the defaults with their own.
@@ -215,6 +227,9 @@ Idea here is to optionally allow a specification of basic chemotaxis. Users are 
 
 #### Comments and discussion
 *Paul Macklin (Mar 5):* Put comments in like this. 
+
+*Gaelle Letort (Mar 12):* Here again, if we could refer to the substrate by name instead of index, it seems more intuitive to me.
+
 
 ### Secretion
 This is going to be the most laborious part for people.
@@ -266,6 +281,8 @@ Moreover, users could leave this section blank, and only set nonzero rates for s
 
 #### Comments and discussion
 *Paul Macklin (Mar 5):* Put comments in like this. 
+
+*Gaelle Letort (Mar 12):* Is this where we specify the MaBoSS files to use for each cell type ?
 
 
 
